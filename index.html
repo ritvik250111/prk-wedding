@@ -1564,9 +1564,7 @@
 
     <!-- Find Your Photo Section -->
     <section class="mt-12 px-4 text-center" aria-label="Wedding photos">
-        <a id="find-photo-link"
-            href="https://wedding-1-827m.onrender.com/?music=rBiblCpTw7s&amp;autoplay=1&amp;start=0#find-photos"
-            target="_blank" rel="noopener noreferrer"
+        <a href="https://wedding-1-827m.onrender.com/#find-photos" target="_blank" rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-3 rounded-full border-2 border-gold bg-emerald-royal px-7 py-4 font-cinzel text-sm sm:text-base font-bold tracking-wider text-gold-light shadow-royal transition hover:-translate-y-1 hover:bg-emerald-deep hover:shadow-gold-glow focus:outline-none focus:ring-4 focus:ring-gold/40">
             <span aria-hidden="true">📸</span>
             <span>Find Your Photo</span>
@@ -2022,24 +2020,6 @@ With warm regards!`;
             } else {
                 pauseYouTubeSong();
             }
-        }
-
-        // Pass the song and its current position to the photo app.
-        const findPhotoLink = document.getElementById("find-photo-link");
-        if (findPhotoLink) {
-            findPhotoLink.addEventListener("click", () => {
-                let startSeconds = 0;
-                if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
-                    try {
-                        startSeconds = Math.max(0, Math.floor(ytPlayer.getCurrentTime()));
-                    } catch (err) {
-                        startSeconds = 0;
-                    }
-                }
-
-                findPhotoLink.href =
-                    `https://wedding-1-827m.onrender.com/?music=rBiblCpTw7s&autoplay=${isPlayingAudio ? "1" : "0"}&start=${startSeconds}#find-photos`;
-            });
         }
 
         window.onload = function () {
